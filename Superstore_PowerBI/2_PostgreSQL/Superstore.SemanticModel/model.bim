@@ -1,0 +1,695 @@
+{
+  "name": "SemanticModel",
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "tables": [
+      {
+        "name": "dim_date",
+        "lineageTag": "1bb21821-fce0-5fc5-8c40-8ab4f3dc7f37",
+        "columns": [
+          {
+            "name": "date_key",
+            "dataType": "int64",
+            "sourceColumn": "date_key",
+            "lineageTag": "f59c21a4-5bbc-5128-bf83-d242225c8315",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "isKey": true
+          },
+          {
+            "name": "full_date",
+            "dataType": "dateTime",
+            "sourceColumn": "full_date",
+            "lineageTag": "b480d8c4-73e5-511e-bee8-264f4a2b1219",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "day_of_month",
+            "dataType": "int64",
+            "sourceColumn": "day_of_month",
+            "lineageTag": "d87e0b81-d2d7-57e7-b3ef-de7e42154cc8",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "month_num",
+            "dataType": "int64",
+            "sourceColumn": "month_num",
+            "lineageTag": "4af1be03-3c07-5d60-8acc-4821626f1066",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "month_name",
+            "dataType": "string",
+            "sourceColumn": "month_name",
+            "lineageTag": "5430f187-dbfd-531a-9455-52620016d829",
+            "summarizeBy": "none",
+            "sortByColumn": "month_num"
+          },
+          {
+            "name": "quarter",
+            "dataType": "int64",
+            "sourceColumn": "quarter",
+            "lineageTag": "40344426-63da-51c3-9616-1995a25e6808",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "year",
+            "dataType": "int64",
+            "sourceColumn": "year",
+            "lineageTag": "997d8879-816d-5abd-8e1b-a3ba699f62ad",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "day_of_week",
+            "dataType": "int64",
+            "sourceColumn": "day_of_week",
+            "lineageTag": "b9b03475-e569-5f8a-886f-46da5041751e",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "day_name",
+            "dataType": "string",
+            "sourceColumn": "day_name",
+            "lineageTag": "dc91f29e-d39d-509b-978c-c7438f782816",
+            "summarizeBy": "none",
+            "sortByColumn": "day_of_week"
+          },
+          {
+            "name": "is_weekend",
+            "dataType": "boolean",
+            "sourceColumn": "is_weekend",
+            "lineageTag": "38823faf-b439-5a21-939b-df32072fb25b",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Month",
+            "dataType": "string",
+            "sourceColumn": "Month",
+            "lineageTag": "b3419c2a-f1cb-5b8e-8ae3-da72fd119c51",
+            "summarizeBy": "none",
+            "sortByColumn": "month_num"
+          },
+          {
+            "name": "Quarter Label",
+            "dataType": "string",
+            "sourceColumn": "Quarter Label",
+            "lineageTag": "284e0ce1-3d82-5cca-8c29-1638e75f0434",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Period",
+            "dataType": "string",
+            "sourceColumn": "Period",
+            "lineageTag": "9e0c2705-a9e6-57e5-b16e-ebba7492ba92",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_date",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Warehouse = PostgreSQL.Database(\"localhost:5432\", \"superstore_dw\"),",
+                "    Raw = Warehouse{[Schema=\"public\", Item=\"dim_date\"]}[Data],",
+                "    Clean = Table.SelectColumns(Raw, {\"date_key\", \"full_date\", \"day_of_month\", \"month_num\", \"month_name\", \"quarter\", \"year\", \"day_of_week\", \"day_name\", \"is_weekend\"}),",
+                "    Typed = Table.TransformColumnTypes(Clean, {{\"date_key\", Int64.Type}, {\"full_date\", type date}, {\"day_of_month\", Int64.Type}, {\"month_num\", Int64.Type}, {\"month_name\", type text}, {\"quarter\", Int64.Type}, {\"year\", Int64.Type}, {\"day_of_week\", Int64.Type}, {\"day_name\", type text}, {\"is_weekend\", type logical}}, \"en-US\"),",
+                "    Added1 = Table.AddColumn(Typed, \"Month\", each Text.Start([month_name],3), type text),",
+                "    Added2 = Table.AddColumn(Added1, \"Quarter Label\", each \"Q\" & Text.From([quarter]), type text),",
+                "    Added3 = Table.AddColumn(Added2, \"Period\", each Date.ToText([full_date], \"yyyy-MM\", \"en-US\"), type text)",
+                "in",
+                "    Added3"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_customer",
+        "lineageTag": "7d431e1b-de62-5c79-a7e6-2248423afe41",
+        "columns": [
+          {
+            "name": "customer_key",
+            "dataType": "int64",
+            "sourceColumn": "customer_key",
+            "lineageTag": "bd653ff3-2079-5903-9a9a-84d961e82772",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "isKey": true
+          },
+          {
+            "name": "customer_id",
+            "dataType": "string",
+            "sourceColumn": "customer_id",
+            "lineageTag": "f8e28169-94a5-5e08-ba41-41d164455023",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "customer_name",
+            "dataType": "string",
+            "sourceColumn": "customer_name",
+            "lineageTag": "002354d7-3195-5606-bf66-a5c93c7ca4e2",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "segment",
+            "dataType": "string",
+            "sourceColumn": "segment",
+            "lineageTag": "ff6c0827-c65e-57de-ac88-b1785815a8c6",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_customer",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Warehouse = PostgreSQL.Database(\"localhost:5432\", \"superstore_dw\"),",
+                "    Raw = Warehouse{[Schema=\"public\", Item=\"dim_customer\"]}[Data],",
+                "    Clean = Table.SelectColumns(Raw, {\"customer_key\", \"customer_id\", \"customer_name\", \"segment\"}),",
+                "    Typed = Table.TransformColumnTypes(Clean, {{\"customer_key\", Int64.Type}, {\"customer_id\", type text}, {\"customer_name\", type text}, {\"segment\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_product",
+        "lineageTag": "c62bfa6a-cc09-5fcb-ac37-d5a362ee0ee6",
+        "columns": [
+          {
+            "name": "product_key",
+            "dataType": "int64",
+            "sourceColumn": "product_key",
+            "lineageTag": "ca8dc504-3752-54e4-aa60-890b1f232892",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "isKey": true
+          },
+          {
+            "name": "product_id",
+            "dataType": "string",
+            "sourceColumn": "product_id",
+            "lineageTag": "82a99027-f69d-5c7e-95e8-d676f885fe6b",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "product_name",
+            "dataType": "string",
+            "sourceColumn": "product_name",
+            "lineageTag": "1dcbfe79-06f8-556a-a816-09009f8c104e",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "category",
+            "dataType": "string",
+            "sourceColumn": "category",
+            "lineageTag": "6a9fa833-889e-5300-8780-f631ecabab11",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sub_category",
+            "dataType": "string",
+            "sourceColumn": "sub_category",
+            "lineageTag": "7a860e17-d118-571d-907f-1607ea41fc85",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_product",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Warehouse = PostgreSQL.Database(\"localhost:5432\", \"superstore_dw\"),",
+                "    Raw = Warehouse{[Schema=\"public\", Item=\"dim_product\"]}[Data],",
+                "    Clean = Table.SelectColumns(Raw, {\"product_key\", \"product_id\", \"product_name\", \"category\", \"sub_category\"}),",
+                "    Typed = Table.TransformColumnTypes(Clean, {{\"product_key\", Int64.Type}, {\"product_id\", type text}, {\"product_name\", type text}, {\"category\", type text}, {\"sub_category\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_location",
+        "lineageTag": "e4b7b6d9-cdb8-5402-9298-45b372144cb6",
+        "columns": [
+          {
+            "name": "location_key",
+            "dataType": "int64",
+            "sourceColumn": "location_key",
+            "lineageTag": "6fcdb3f7-0cae-54b0-ada6-06e6efc72fad",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "isKey": true
+          },
+          {
+            "name": "postal_code",
+            "dataType": "string",
+            "sourceColumn": "postal_code",
+            "lineageTag": "0d823ec4-b230-54e2-8006-d39df37c7771",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "city",
+            "dataType": "string",
+            "sourceColumn": "city",
+            "lineageTag": "7c83d30a-efef-5075-ac65-b69fc7d3ad31",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "state",
+            "dataType": "string",
+            "sourceColumn": "state",
+            "lineageTag": "43c1cc62-5145-5957-b79f-601aefb82a33",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "region",
+            "dataType": "string",
+            "sourceColumn": "region",
+            "lineageTag": "d64156b3-3a99-575e-97c7-c7ec21705016",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "regional_manager",
+            "dataType": "string",
+            "sourceColumn": "regional_manager",
+            "lineageTag": "a03b22cf-c5c1-5f75-8287-2cdf42e1523f",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_location",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Warehouse = PostgreSQL.Database(\"localhost:5432\", \"superstore_dw\"),",
+                "    Raw = Warehouse{[Schema=\"public\", Item=\"dim_location\"]}[Data],",
+                "    Clean = Table.SelectColumns(Raw, {\"location_key\", \"postal_code\", \"city\", \"state\", \"region\", \"regional_manager\"}),",
+                "    Typed = Table.TransformColumnTypes(Clean, {{\"location_key\", Int64.Type}, {\"postal_code\", type text}, {\"city\", type text}, {\"state\", type text}, {\"region\", type text}, {\"regional_manager\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_ship_mode",
+        "lineageTag": "b82a372e-8a4c-5020-b4f8-06a8a2cb9a2a",
+        "columns": [
+          {
+            "name": "ship_mode_key",
+            "dataType": "int64",
+            "sourceColumn": "ship_mode_key",
+            "lineageTag": "05757e52-bf0b-534c-8bc5-81176fb1def9",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "isKey": true
+          },
+          {
+            "name": "ship_mode",
+            "dataType": "string",
+            "sourceColumn": "ship_mode",
+            "lineageTag": "5adf24ec-be6c-5ddd-a58e-82b37d2626e2",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_ship_mode",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Warehouse = PostgreSQL.Database(\"localhost:5432\", \"superstore_dw\"),",
+                "    Raw = Warehouse{[Schema=\"public\", Item=\"dim_ship_mode\"]}[Data],",
+                "    Clean = Table.SelectColumns(Raw, {\"ship_mode_key\", \"ship_mode\"}),",
+                "    Typed = Table.TransformColumnTypes(Clean, {{\"ship_mode_key\", Int64.Type}, {\"ship_mode\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "fact_sales",
+        "lineageTag": "c6693325-37e5-570d-a2cb-83cffb6ebedf",
+        "columns": [
+          {
+            "name": "sales_key",
+            "dataType": "int64",
+            "sourceColumn": "sales_key",
+            "lineageTag": "16843b63-cf69-5ef8-93fb-8d64ead7ab32",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "isKey": true
+          },
+          {
+            "name": "source_row_id",
+            "dataType": "int64",
+            "sourceColumn": "source_row_id",
+            "lineageTag": "c16a4fb8-d268-51b5-a2ac-6f60830ba34e",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "order_id",
+            "dataType": "string",
+            "sourceColumn": "order_id",
+            "lineageTag": "5439ff67-f709-5d78-af7a-540f3ac54d9c",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "order_date_key",
+            "dataType": "int64",
+            "sourceColumn": "order_date_key",
+            "lineageTag": "05f54c79-6814-5e0d-b338-0d65f1100b76",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "ship_date_key",
+            "dataType": "int64",
+            "sourceColumn": "ship_date_key",
+            "lineageTag": "7faa6179-cf99-5733-ac43-bf4caecebee7",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "customer_key",
+            "dataType": "int64",
+            "sourceColumn": "customer_key",
+            "lineageTag": "fe956a9f-5275-53c6-986d-005e7bb518be",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "product_key",
+            "dataType": "int64",
+            "sourceColumn": "product_key",
+            "lineageTag": "f72de3e5-0983-52ab-ac7a-a2016c38623b",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "location_key",
+            "dataType": "int64",
+            "sourceColumn": "location_key",
+            "lineageTag": "3a0f8547-e59b-5abb-85d2-a9e08a72e985",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "ship_mode_key",
+            "dataType": "int64",
+            "sourceColumn": "ship_mode_key",
+            "lineageTag": "260ee921-f853-5ea0-8d28-aacb64b7affa",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "sales",
+            "dataType": "decimal",
+            "sourceColumn": "sales",
+            "lineageTag": "a53366d8-5a71-5adb-8db5-c4800ea63ce0",
+            "summarizeBy": "none",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00"
+          },
+          {
+            "name": "quantity",
+            "dataType": "int64",
+            "sourceColumn": "quantity",
+            "lineageTag": "4c33a5a6-e05c-5b51-b533-6c85ac5928a7",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "discount",
+            "dataType": "decimal",
+            "sourceColumn": "discount",
+            "lineageTag": "8aa0b053-8b45-5685-adac-49f21b52e36f",
+            "summarizeBy": "none",
+            "formatString": "0.0%;(0.0%);0.0%"
+          },
+          {
+            "name": "profit",
+            "dataType": "decimal",
+            "sourceColumn": "profit",
+            "lineageTag": "f98bbc34-d9f2-5409-b965-f1beeeb697e9",
+            "summarizeBy": "none",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00"
+          },
+          {
+            "name": "ship_days",
+            "dataType": "int64",
+            "sourceColumn": "ship_days",
+            "lineageTag": "b9b8ad59-512d-5a00-80c5-77e7027f853e",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_returned",
+            "dataType": "boolean",
+            "sourceColumn": "is_returned",
+            "lineageTag": "437ad0e9-69b5-5889-ab16-6a63a1b8834f",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Order Year",
+            "dataType": "string",
+            "sourceColumn": "Order Year",
+            "lineageTag": "cb7c0abf-bf24-5f30-ae70-9d02d95619f7",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Discount Band",
+            "dataType": "string",
+            "sourceColumn": "Discount Band",
+            "lineageTag": "56b3802f-6f9f-5136-a817-1f531be5fd70",
+            "summarizeBy": "none",
+            "sortByColumn": "Band Index"
+          },
+          {
+            "name": "Band Index",
+            "dataType": "int64",
+            "sourceColumn": "Band Index",
+            "lineageTag": "e1c4b63a-cff0-5fc8-8288-b129c2a018db",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_sales",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Warehouse = PostgreSQL.Database(\"localhost:5432\", \"superstore_dw\"),",
+                "    Raw = Warehouse{[Schema=\"public\", Item=\"fact_sales\"]}[Data],",
+                "    Clean = Table.SelectColumns(Raw, {\"sales_key\", \"source_row_id\", \"order_id\", \"order_date_key\", \"ship_date_key\", \"customer_key\", \"product_key\", \"location_key\", \"ship_mode_key\", \"sales\", \"quantity\", \"discount\", \"profit\", \"ship_days\", \"is_returned\"}),",
+                "    Typed = Table.TransformColumnTypes(Clean, {{\"sales_key\", Int64.Type}, {\"source_row_id\", Int64.Type}, {\"order_id\", type text}, {\"order_date_key\", Int64.Type}, {\"ship_date_key\", Int64.Type}, {\"customer_key\", Int64.Type}, {\"product_key\", Int64.Type}, {\"location_key\", Int64.Type}, {\"ship_mode_key\", Int64.Type}, {\"sales\", Currency.Type}, {\"quantity\", Int64.Type}, {\"discount\", Currency.Type}, {\"profit\", Currency.Type}, {\"ship_days\", Int64.Type}, {\"is_returned\", type logical}}, \"en-US\"),",
+                "    Added1 = Table.AddColumn(Typed, \"Order Year\", each Text.Start(Text.From([order_date_key]), 4), type text),",
+                "    Added2 = Table.AddColumn(Added1, \"Discount Band\", each if [discount] = 0 then \"0%\" else if [discount] <= 0.20 then \"1–20%\" else if [discount] <= 0.40 then \"21–40%\" else \"Over 40%\", type text),",
+                "    Added3 = Table.AddColumn(Added2, \"Band Index\", each if [discount] = 0 then 1 else if [discount] <= 0.20 then 2 else if [discount] <= 0.40 then 3 else 4, Int64.Type)",
+                "in",
+                "    Added3"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Sales USD",
+            "expression": "SUM(fact_sales[sales])",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "lineageTag": "461c0541-912c-5025-9bd1-a68a2c8e8be0"
+          },
+          {
+            "name": "Profit USD",
+            "expression": "SUM(fact_sales[profit])",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "lineageTag": "c02eb2d6-2640-574e-8837-8fc14b93f6de"
+          },
+          {
+            "name": "Margin",
+            "expression": "DIVIDE([Profit USD], [Sales USD])",
+            "formatString": "0.0%;(0.0%);0.0%",
+            "lineageTag": "64fca572-ba9b-5e57-b2c0-3ef65f756282"
+          },
+          {
+            "name": "Orders",
+            "expression": "DISTINCTCOUNT(fact_sales[order_id])",
+            "formatString": "#,0",
+            "lineageTag": "f185ee8c-c429-552c-babe-1fb6ef1d3a22"
+          },
+          {
+            "name": "Units",
+            "expression": "SUM(fact_sales[quantity])",
+            "formatString": "#,0",
+            "lineageTag": "2ab169af-e5cd-5acd-b4ac-a977cc459987"
+          },
+          {
+            "name": "Sales Lines",
+            "expression": "COUNTROWS(fact_sales)",
+            "formatString": "#,0",
+            "lineageTag": "9b1d5f54-044c-58f1-91ad-56059d727e42"
+          },
+          {
+            "name": "Flagged Orders",
+            "expression": "COALESCE(CALCULATE([Orders], fact_sales[is_returned] = TRUE()), 0)",
+            "formatString": "#,0",
+            "lineageTag": "e40c2265-037d-5f85-a17e-113becafbcb5"
+          },
+          {
+            "name": "Flag Rate",
+            "expression": "DIVIDE([Flagged Orders], [Orders])",
+            "formatString": "0.0%;(0.0%);0.0%",
+            "lineageTag": "90fc3a69-88b2-5464-9ed7-c4884bd620fc"
+          },
+          {
+            "name": "Avg Discount",
+            "expression": "AVERAGE(fact_sales[discount])",
+            "formatString": "0.0%;(0.0%);0.0%",
+            "lineageTag": "18508374-76bf-5843-a4ae-760b9a6f9b72"
+          },
+          {
+            "name": "Avg Ship Days",
+            "expression": "AVERAGE(fact_sales[ship_days])",
+            "formatString": "0.0",
+            "lineageTag": "db76a261-d44c-5d4c-927f-c97bfbbcc63f"
+          },
+          {
+            "name": "Sales per Order",
+            "expression": "DIVIDE([Sales USD], [Orders])",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "lineageTag": "925b6172-519f-57ef-9d79-94c38069e823"
+          },
+          {
+            "name": "Loss Lines",
+            "expression": "COALESCE(CALCULATE([Sales Lines], fact_sales[profit] < 0), 0)",
+            "formatString": "#,0",
+            "lineageTag": "fb0fee47-8a99-57b6-950b-37316cad21b7"
+          },
+          {
+            "name": "Sales by Ship Date",
+            "expression": "CALCULATE([Sales USD], USERELATIONSHIP(fact_sales[ship_date_key], dim_date[date_key]))",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "lineageTag": "d772dd2f-1b98-53a3-b521-e339deedab30"
+          },
+          {
+            "name": "Profit Above 20%",
+            "expression": "CALCULATE([Profit USD], KEEPFILTERS(fact_sales[discount] > 0.20))",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "lineageTag": "69ff5b57-db5c-548a-aba7-f09827a9a99e"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "2efc1e8a-56b4-518a-a272-aca5aa8a5315",
+        "fromTable": "fact_sales",
+        "fromColumn": "order_date_key",
+        "toTable": "dim_date",
+        "toColumn": "date_key",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "3615690b-4141-5084-8f21-f8aa9e618d94",
+        "fromTable": "fact_sales",
+        "fromColumn": "ship_date_key",
+        "toTable": "dim_date",
+        "toColumn": "date_key",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": false
+      },
+      {
+        "name": "3673cd96-08d9-5a01-a2dd-2b4c87fb6d78",
+        "fromTable": "fact_sales",
+        "fromColumn": "customer_key",
+        "toTable": "dim_customer",
+        "toColumn": "customer_key",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "e03fc886-226a-58b0-bc19-c2ecb665b30f",
+        "fromTable": "fact_sales",
+        "fromColumn": "location_key",
+        "toTable": "dim_location",
+        "toColumn": "location_key",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "e8eedee5-0df3-538d-bc98-d824a91fed97",
+        "fromTable": "fact_sales",
+        "fromColumn": "product_key",
+        "toTable": "dim_product",
+        "toColumn": "product_key",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "3deb108d-9154-5561-82ee-6548f81ac90b",
+        "fromTable": "fact_sales",
+        "fromColumn": "ship_mode_key",
+        "toTable": "dim_ship_mode",
+        "toColumn": "ship_mode_key",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      },
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"dim_date\", \"dim_customer\", \"dim_product\", \"dim_location\", \"dim_ship_mode\", \"fact_sales\"]"
+      }
+    ]
+  }
+}
