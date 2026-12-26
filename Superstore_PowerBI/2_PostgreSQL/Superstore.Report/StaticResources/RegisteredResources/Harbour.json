@@ -1,0 +1,39 @@
+{
+  "name": "Superstore Harbour",
+  "dataColors": [
+    "#087A77",
+    "#D88724",
+    "#155B71",
+    "#B94B38",
+    "#5B7288",
+    "#50ADA1",
+    "#8C648A",
+    "#765249"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#103048",
+  "tableAccent": "#087A77",
+  "good": "#087A77",
+  "bad": "#B94B38",
+  "neutral": "#D88724",
+  "maximum": "#087A77",
+  "minimum": "#B94B38",
+  "center": "#E9F0EE",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 14,
+      "color": "#103048"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 28,
+      "color": "#103048"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 11,
+      "color": "#103048"
+    }
+  }
+}
